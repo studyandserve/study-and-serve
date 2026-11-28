@@ -200,13 +200,13 @@ const eventData = {
         time: "10:00 AM – 1:00 PM",
         location: "Tupelo Park Pavilion Area",
         menu: [
-            "Hot Chocolate Cookies (5 dozen yield)",
-            "Gingerbread Cookies (25 servings)",
-            "Melted Snowman Bites (18 servings)",
-            "White Chocolate Peppermint Crunch (1.5 lbs)",
-            "Peanut Butter Snowballs (2.5 dozen yield — Contains peanuts)",
-            "Ginger Bread Cookies Pt. 2 (48 servings — Gluten-free)",
-            "Snickerdoodle Blondies (24 servings — Dairy-free)",
+            "Hot Chocolate Cookies ($3 each OR 2 for $5)",
+            "Gingerbread Cookies ($3 each OR 2 for $5)",
+            "Melted Snowman Bites ($2 each)",
+            "White Chocolate Peppermint Crunch ($3 per bag)",
+            "Peanut Butter Snowballs ($3 each OR 3 for $5)",
+            "Ginger Bread Cookies Pt. 2 (Gluten-free; $4 each)",
+            "Snickerdoodle Blondies (Dairy-free; $4 each)",
             "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
         ]
     }
