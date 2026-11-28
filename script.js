@@ -1,0 +1,372 @@
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+
+if (menu) {
+    menu.addEventListener('click', () => {
+        nav.classList.toggle('open');
+    });
+}
+
+// --- Contact Form Submission (Formspree AJAX) ---
+const form = document.querySelector('#contactForm');
+
+if (form) {
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formMessage = document.querySelector('#formMessage');
+        formMessage.style.color = 'var(--blue)';
+        formMessage.textContent = 'Sending message...';
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                formMessage.style.color = '#2e7d32'; // soft green success color
+                formMessage.textContent = '✨ Thank you! Your message has been sent successfully.';
+                form.reset();
+            } else {
+                const data = await response.json();
+                if (Object.hasOwn(data, 'errors')) {
+                    formMessage.textContent = data["errors"].map(error => error["message"]).join(", ");
+                } else {
+                    formMessage.textContent = 'Oops! There was a problem submitting your form.';
+                }
+                formMessage.style.color = '#d32f2f';
+            }
+        } catch (error) {
+            formMessage.style.color = '#d32f2f';
+            formMessage.textContent = 'Network error. Please check your connection and try again.';
+        }
+    });
+}
+
+// --- Full Guided Tour Logic ---
+const tourSteps = [
+    {
+        selector: '.logo',
+        title: "Study & Serve",
+        text: "This is your home base! You can click the logo anytime to return back to the main landing page."
+    },
+    {
+        selector: 'nav a[href="tutoring.html"]',
+        title: "Tutoring Page",
+        text: "Here you can explore available subjects (Math & Science), view session pricing, and see how your first session is free!"
+    },
+    {
+        selector: 'nav a[href="community.html"]',
+        title: "Community & Giving",
+        text: "Check out our Pawsitive Impact initiative! 10–20% of tutoring proceeds go directly to Operation Pets Alive."
+    },
+    {
+        selector: 'nav a[href="events.html"]',
+        title: "Events & Drives",
+        text: "See upcoming bake sales, dog supply drives, and community projects to get involved."
+    },
+    {
+        selector: 'nav a[href="logistics.html"]',
+        title: "Rescue Logistics & Facts",
+        text: "Discover national and Texas shelter statistics, understand why shelters overfill, and see how Operation Pets Alive intervenes to save lives!"
+    },
+    {
+        selector: 'nav a[href="about.html"]',
+        title: "About & My Story",
+        text: "Learn about my motivation behind Study & Serve, my family's foster puppy work with OPA, and our mission!"
+    },
+    {
+        selector: 'nav a[href="contact.html"]',
+        title: "Get in Touch",
+        text: "Ready to ask a question? Use the Contact page to send a quick message!"
+    }
+];
+
+let currentStep = 0;
+
+const overlay = document.querySelector('#tourOverlay');
+const tourCard = document.querySelector('#tourCard');
+const indicatorEl = document.querySelector('#tourStepIndicator');
+const titleEl = document.querySelector('#tourTitle');
+const textEl = document.querySelector('#tourText');
+const nextBtn = document.querySelector('#tourNext');
+const prevBtn = document.querySelector('#tourPrev');
+const closeBtn = document.querySelector('#tourClose');
+
+let activeHighlightedElement = null;
+
+function positionTourCard(targetEl) {
+    const rect = targetEl.getBoundingClientRect();
+    const cardWidth = 320;
+    
+    let top = rect.bottom + 15;
+    let left = rect.left + (rect.width / 2) - (cardWidth / 2);
+
+    if (left < 15) left = 15;
+    if (left + cardWidth > window.innerWidth - 15) {
+        left = window.innerWidth - cardWidth - 15;
+    }
+
+    tourCard.style.top = `${top}px`;
+    tourCard.style.left = `${left}px`;
+}
+
+function updateSpotlightStep() {
+    if (activeHighlightedElement) {
+        activeHighlightedElement.classList.remove('tour-highlighted-element');
+    }
+
+    const stepData = tourSteps[currentStep];
+    const targetEl = document.querySelector(stepData.selector);
+
+    if (targetEl) {
+        targetEl.classList.add('tour-highlighted-element');
+        activeHighlightedElement = targetEl;
+
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        positionTourCard(targetEl);
+    }
+
+    indicatorEl.textContent = `Step ${currentStep + 1} of ${tourSteps.length}`;
+    titleEl.textContent = stepData.title;
+    textEl.textContent = stepData.text;
+
+    prevBtn.style.display = currentStep === 0 ? 'none' : 'inline-block';
+    nextBtn.textContent = currentStep === tourSteps.length - 1 ? 'Finish' : 'Next';
+}
+
+function stopTour() {
+    if (overlay) {
+        overlay.style.display = 'none';
+    }
+    
+    document.querySelectorAll('.tour-highlighted-element').forEach(el => {
+        el.classList.remove('tour-highlighted-element');
+    });
+    
+    if (activeHighlightedElement) {
+        activeHighlightedElement.classList.remove('tour-highlighted-element');
+        activeHighlightedElement = null;
+    }
+
+    localStorage.setItem('hasSeenTour', 'true');
+}
+
+if (overlay) {
+    if (!localStorage.getItem('hasSeenTour')) {
+        setTimeout(() => {
+            overlay.style.display = 'block';
+            updateSpotlightStep();
+        }, 800);
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (currentStep < tourSteps.length - 1) {
+            currentStep++;
+            updateSpotlightStep();
+        } else {
+            stopTour();
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+            currentStep--;
+            updateSpotlightStep();
+        }
+    });
+
+    closeBtn.addEventListener('click', stopTour);
+    
+    window.addEventListener('resize', () => {
+        if (overlay.style.display !== 'none' && activeHighlightedElement) {
+            positionTourCard(activeHighlightedElement);
+        }
+    });
+}
+
+// --- Event Details Modal Logic ---
+const eventData = {
+    bakeSale: {
+        category: "HOLIDAY FUNDRAISER",
+        title: "Pawsitive Impact Holiday Bake Sale & Plushies",
+        description: "Stop by our holiday bake sale and plushie sale to grab festive treats and plush toys for dogs while supporting Operation Pets Alive toward our $500 goal! Want to earn volunteer hours by baking or helping at the park? Reach out via the Contact page.",
+        date: "Saturday, December 19, 2026",
+        time: "10:00 AM – 1:00 PM",
+        location: "Tupelo Park Pavilion Area",
+        menu: [
+            "Hot Chocolate Cookies (5 dozen yield)",
+            "Gingerbread Cookies (25 servings)",
+            "Melted Snowman Bites (18 servings)",
+            "White Chocolate Peppermint Crunch (1.5 lbs)",
+            "Peanut Butter Snowballs (2.5 dozen yield — Contains peanuts)",
+            "Ginger Bread Cookies Pt. 2 (48 servings — Gluten-free)",
+            "Snickerdoodle Blondies (24 servings — Dairy-free)",
+            "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
+        ]
+    }
+};
+
+window.openEventModal = function(eventId) {
+    const data = eventData[eventId];
+    if (!data) return;
+
+    document.querySelector('#eventCategory').textContent = data.category;
+    document.querySelector('#eventTitle').textContent = data.title;
+    document.querySelector('#eventDescription').textContent = data.description;
+    document.querySelector('#eventDate').textContent = data.date;
+    document.querySelector('#eventTime').textContent = data.time;
+    document.querySelector('#eventLocation').textContent = data.location;
+
+    const menuList = document.querySelector('#eventMenuList');
+    menuList.innerHTML = '';
+    data.menu.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        menuList.appendChild(li);
+    });
+
+    document.querySelector('#eventModal').style.display = 'grid';
+};
+
+window.closeEventModal = function() {
+    document.querySelector('#eventModal').style.display = 'none';
+};
+
+// --- Local Storage Authentication & Modal Logic ---
+const openAuthBtn = document.querySelector('#openAuthBtn');
+const closeAuthBtn = document.querySelector('#closeAuthBtn');
+const authModal = document.querySelector('#authModal');
+const authForm = document.querySelector('#authForm');
+const authTitle = document.querySelector('#authTitle');
+const authSubtitle = document.querySelector('#authSubtitle');
+const authSubmitBtn = document.querySelector('#authSubmitBtn');
+const authToggleBtn = document.querySelector('#authToggleBtn');
+const authToggleText = document.querySelector('#authToggleText');
+const nameFieldGroup = document.querySelector('#nameFieldGroup');
+const authStatus = document.querySelector('#authStatus');
+const authNameInput = document.querySelector('#authName');
+const authEmailInput = document.querySelector('#authEmail');
+const authPasswordInput = document.querySelector('#authPassword');
+
+let isSignUpMode = false;
+
+function checkAuthNavbarState() {
+    if (!openAuthBtn) return;
+    const currentUser = localStorage.getItem('studyAndServeUser');
+    if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        openAuthBtn.textContent = `Log Out (${userData.name})`;
+        openAuthBtn.style.background = 'var(--blue)';
+    } else {
+        openAuthBtn.textContent = 'Log In / Sign Up';
+        openAuthBtn.style.background = 'var(--navy)';
+    }
+}
+
+if (openAuthBtn && authModal) {
+    checkAuthNavbarState();
+
+    openAuthBtn.addEventListener('click', () => {
+        const currentUser = localStorage.getItem('studyAndServeUser');
+        if (currentUser) {
+            localStorage.removeItem('studyAndServeUser');
+            checkAuthNavbarState();
+            alert('You have been logged out successfully.');
+        } else {
+            authModal.style.display = 'flex';
+        }
+    });
+
+    closeAuthBtn.addEventListener('click', () => {
+        authModal.style.display = 'none';
+        clearAuthStatus();
+    });
+
+    authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) {
+            authModal.style.display = 'none';
+            clearAuthStatus();
+        }
+    });
+
+    authToggleBtn.addEventListener('click', () => {
+        isSignUpMode = !isSignUpMode;
+        clearAuthStatus();
+
+        if (isSignUpMode) {
+            authTitle.textContent = 'Create an Account';
+            authSubtitle.textContent = 'Sign up to access member features.';
+            authSubmitBtn.textContent = 'Sign Up';
+            authToggleText.textContent = 'Already have an account?';
+            authToggleBtn.textContent = 'Log In';
+            nameFieldGroup.style.display = 'block';
+            authNameInput.setAttribute('required', 'true');
+        } else {
+            authTitle.textContent = 'Welcome Back';
+            authSubtitle.textContent = 'Log in to your account.';
+            authSubmitBtn.textContent = 'Log In';
+            authToggleText.textContent = "Don't have an account yet?";
+            authToggleBtn.textContent = 'Sign Up';
+            nameFieldGroup.style.display = 'none';
+            authNameInput.removeAttribute('required');
+        }
+    });
+
+    authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = authEmailInput.value.trim();
+        const password = authPasswordInput.value.trim();
+        const name = authNameInput.value.trim();
+
+        let users = JSON.parse(localStorage.getItem('studyAndServeDB') || '[]');
+
+        if (isSignUpMode) {
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showAuthStatus('An account with this email already exists.', true);
+                return;
+            }
+
+            const newUser = { name: name || email.split('@')[0], email, password };
+            users.push(newUser);
+            localStorage.setItem('studyAndServeDB', JSON.stringify(users));
+            localStorage.setItem('studyAndServeUser', JSON.stringify(newUser));
+
+            showAuthStatus('Account created successfully! Logging you in...', false);
+        } else {
+            const foundUser = users.find(u => u.email === email && u.password === password);
+            if (!foundUser) {
+                showAuthStatus('Invalid email or password. Please try again.', true);
+                return;
+            }
+
+            localStorage.setItem('studyAndServeUser', JSON.stringify(foundUser));
+            showAuthStatus('Logged in successfully!', false);
+        }
+
+        setTimeout(() => {
+            authModal.style.display = 'none';
+            authForm.reset();
+            clearAuthStatus();
+            checkAuthNavbarState();
+        }, 1000);
+    });
+}
+
+function showAuthStatus(msg, isError) {
+    authStatus.style.display = 'block';
+    authStatus.style.background = isError ? '#ffebee' : '#e8f5e9';
+    authStatus.style.color = isError ? '#c62828' : '#2e7d32';
+    authStatus.textContent = msg;
+}
+
+function clearAuthStatus() {
+    authStatus.style.display = 'none';
+    authStatus.textContent = '';
+}
