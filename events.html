@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Events | Study &amp; Serve</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header class="header">
+            <a class="logo" href="index.html"><span>Study</span> &amp; Serve</a>
+            <button class="menu">☰</button>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="tutoring.html">Tutoring</a>
+                <a href="community.html">Community &amp; Giving</a>
+                <a class="active" href="events.html">Events</a>
+                <a href="logistics.html">Logistics</a>
+                <a href="about.html">About</a>
+                <button id="openAuthBtn" style="background: var(--navy); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; font-family: inherit;">Log In / Sign Up</button>
+                <a class="nav-cta" href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="page-hero">
+                <p class="eyebrow">EVENTS &amp; PROJECTS</p>
+                <h1>Ways to <em>get involved.</em></h1>
+                <p class="lead">This page will keep track of upcoming fundraisers, donation drives, and community projects.</p>
+            </section>
+
+            <section class="section">
+                <div class="event-list">
+                    <article class="event-row">
+                        <div class="date">
+                            <span>DEC</span> 19
+                        </div>
+                        <div>
+                            <small>HOLIDAY FUNDRAISER</small>
+                            <h2>Pawsitive Impact Holiday Bake Sale &amp; Plushies</h2>
+                            <p>Holiday treats and plush toys for dogs—supporting rescue animals through Operation Pets Alive toward our $500 goal.</p>
+                        </div>
+                        <button class="btn outline" onclick="openBakeSaleDetails()">View Details</button>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="date">SOON<span>2026–27</span></div>
+                        <div>
+                            <small>DONATION DRIVE</small>
+                            <h2>Dog Supply Drive</h2>
+                            <p>Requested supplies, drop-off information, and dates will be posted here.</p>
+                        </div>
+                        <b>Coming soon</b>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="date">SOON<span>2026–27</span></div>
+                        <div>
+                            <small>COMMUNITY</small>
+                            <h2>More projects to come</h2>
+                            <p>New opportunities to help will be added as they are planned.</p>
+                        </div>
+                        <b>Coming soon</b>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div>
+                <a class="logo" href="index.html"><span>Study</span> &amp; Serve</a>
+                <p>Learn. Serve. Make a difference.</p>
+            </div>
+            <div class="footer-links">
+                <a href="tutoring.html">Tutoring</a>
+                <a href="community.html">Community &amp; Giving</a>
+                <a href="events.html">Events</a>
+                <a href="logistics.html">Logistics</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>© 2026 Study &amp; Serve</p>
+        </footer>
+
+        <!-- Event Details Modal -->
+        <div id="eventModal" class="event-modal-overlay" style="display: none;">
+            <div class="event-modal-box">
+                <span id="eventCategory" class="tour-step-indicator">Holiday Fundraiser</span>
+                <h3 id="eventTitle" style="font: 700 1.6rem 'Playfair Display', serif; color: var(--navy); margin: 0.3rem 0 0.6rem;">Pawsitive Impact Holiday Bake Sale &amp; Plushies</h3>
+                <p id="eventDescription" style="margin-bottom: 1rem; color: var(--muted);">
+                    Join us for a festive holiday bake sale and dog plushie sale supporting <b>Operation Pets Alive</b> as part of Pawsitive Impact! Want to earn volunteer hours by baking or helping at the park? Reach out via the <a href="contact.html" style="color: var(--blue); font-weight: bold;">Contact</a> page.
+                </p>
+                
+                <div style="background: var(--cream, #f8f5f0); padding: 1.1rem; border-radius: 14px; margin-bottom: 1.2rem; font-size: 0.93rem; color: var(--ink);">
+                    <p style="margin: 0 0 0.4rem;">📅 <b>Date:</b> <span id="eventDate">Saturday, December 19, 2026</span></p>
+                    <p style="margin: 0 0 0.4rem;">⏰ <b>Time:</b> <span id="eventTime">10:00 AM – 1:00 PM</span></p>
+                    <p style="margin: 0;">📍 <b>Location:</b> <span id="eventLocation">Tupelo Park Pavilion Area</span></p>
+                </div>
+
+                <div style="margin-bottom: 1.8rem;">
+                    <h4 style="color: var(--navy); margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; font-size: 1.2rem;">Bake Sale Menu &amp; Items</h4>
+                    <ul id="eventMenuList" style="padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7;">
+                        <li><b>Hot Chocolate Cookies</b></li>
+                        <li><b>Gingerbread Cookies</b></li>
+                        <li><b>Melted Snowman Bites</b></li>
+                        <li><b>White Chocolate Peppermint Crunch</b></li>
+                        <li><b>Tiramisu Cheesecake Bars</b></li>
+                        <li><b>Peanut Butter Snowballs</b> <em>(Contains peanuts)</em></li>
+                        <li><b>Ginger Bread Cookies Pt. 2</b> <em>(Gluten-free)</em></li>
+                        <li><b>Snickerdoodle Blondies</b> <em>(Dairy-free)</em></li>
+                        <li><b>Plushies for Dogs</b> <em>(Priced by size—fun for pups and kids too!)</em></li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="btn primary" onclick="closeBakeSaleDetails()">Close Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authentication Modal -->
+        <div id="authModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+            <div style="background: #ffffff; width: 100%; max-width: 400px; padding: 2rem; border-radius: 16px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                
+                <!-- Close Button -->
+                <button id="closeAuthBtn" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);">&times;</button>
+                
+                <!-- Form Header -->
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <h2 id="authTitle" style="font-family: 'Playfair Display', serif; color: var(--navy); margin: 0 0 0.3rem; font-size: 1.75rem;">Welcome Back</h2>
+                    <p id="authSubtitle" style="color: var(--muted); font-size: 0.9rem; margin: 0;">Log in to manage your tutoring sessions.</p>
+                </div>
+
+                <!-- Status Message Banner -->
+                <div id="authStatus" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;"></div>
+
+                <!-- Auth Form -->
+                <form id="authForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div id="nameFieldGroup" style="display: none;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Full Name</label>
+                        <input type="text" id="authName" placeholder="Your Name" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Email Address</label>
+                        <input type="email" id="authEmail" required placeholder="name@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Password</label>
+                        <input type="password" id="authPassword" required placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+                    </div>
+
+                    <button type="submit" id="authSubmitBtn" style="background: var(--blue); color: white; border: none; padding: 0.8rem; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 0.5rem;">
+                        Log In
+                    </button>
+                </form>
+
+                <!-- Toggle between Login & Signup -->
+                <div style="text-align: center; margin-top: 1.25rem; font-size: 0.88rem; color: var(--muted);">
+                    <span id="authToggleText">Don't have an account yet?</span>
+                    <button type="button" id="authToggleBtn" style="background: none; border: none; color: var(--navy); font-weight: bold; cursor: pointer; text-decoration: underline; margin-left: 0.25rem;">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openBakeSaleDetails() {
+                if (typeof openEventModal === 'function') {
+                    openEventModal('bakeSale');
+                }
+                const modal = document.getElementById('eventModal');
+                if (modal) {
+                    modal.style.display = 'flex';
+                }
+            }
+
+            function closeBakeSaleDetails() {
+                if (typeof closeEventModal === 'function') {
+                    closeEventModal();
+                }
+                const modal = document.getElementById('eventModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            }
+        </script>
+        <script src="script.js"></script>
+    </body>
+</html>

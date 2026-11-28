@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Contact | Study &amp; Serve</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<header class="header">
+			<a class="logo" href="index.html"><span>Study</span> &amp; Serve</a>
+			<button class="menu">☰</button>
+			<nav>
+    <a href="index.html">Home</a>
+    <a href="tutoring.html">Tutoring</a>
+    <a href="community.html">Community &amp; Giving</a>
+    <a href="events.html">Events</a>
+    <a href="logistics.html">Logistics</a> <!-- ADD THIS HERE -->
+    <a href="about.html">About</a>
+	<!-- Add this login button inside your <nav> -->
+<button id="openAuthBtn" style="background: var(--navy); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; font-family: inherit;">Log In / Sign Up</button>
+    <a class="nav-cta" href="contact.html">Contact</a>
+</nav>
+		</header>
+
+		<main>
+			<section class="page-hero yellow-bg">
+				<p class="eyebrow">GET IN TOUCH</p>
+				<h1>Have a question?<br><em>Let's connect.</em></h1>
+				<p class="lead">Use the form for tutoring questions, event questions, volunteering, or general messages.</p>
+			</section>
+
+			<section class="section contact-grid">
+				<div>
+					<p class="eyebrow">BEFORE YOU MESSAGE</p>
+					<h2>A few things to know</h2>
+					<ul class="info-list">
+						<li><b>📅Current Tutoring Availability:</b> Through March, I am unavailable on <b>Tuesdays and Fridays</b> (plus occasional varying days) due to school soccer. On other weekdays, I am generally available starting at <b>5:00 PM and later</b>, and <b>weekends</b> are usually open.</li>
+						<li>📅 Event details will be posted on the Events page.</li>
+						<li>🔒 Don't include private information such as a home address.</li>
+						<li>📩 All messages go directly to Bella and are answered within 24 hours.</li>
+                        <li><b>🫶For Donations:</b> Please let me know whether you would like to donate <b>money</b> or <b>pet supplies</b> (all donated supplies must be <b>new or gently used</b>) so we can coordinate the easiest handoff!</li>
+						<li><b>❓For General Questions:</b> Please provide as much detail as possible to help us understand your needs and respond effectively.</li>
+						<li><b>📅 For Event Inquiries:</b> Please include the event name, date, and any specific questions you have about the event.</li>
+						<li><b>📚 For Tutoring Requests:</b> Please include your specific class (e.g., Algebra II, AP Biology), preferred date, and available time slots in your message so we can confirm your spot quickly.</li>
+						
+					</ul>
+				</div>
+
+				
+<form id="contactForm" action="https://formspree.io/f/xpppkpow" method="POST">
+    <div style="margin-bottom: 1rem;">
+        <label for="contactName" style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Your Name</label>
+        <input type="text" id="contactName" name="name" required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px;">
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="contactEmail" style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Your Email</label>
+        <input type="email" id="contactEmail" name="email" required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px;">
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="contactTopic" style="display: block; font-weight: bold; margin-bottom: 0.3rem;">Topic / Reason for Contact</label>
+        <select id="contactTopic" name="topic" required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; background-color: #fff;">
+            <option value="" disabled selected>Select a topic...</option>
+            <option value="Tutoring Request">Tutoring Request (Math / Science)</option>
+            <option value="Donation - Money or Supplies">Donation (Money / Pet Supplies)</option>
+            <option value="Operation Pets Alive / Community">Pawsitive Impact & Rescue Projects</option>
+            <option value="Bake Sale / Events">Events & Drives Inquiry</option>
+            <option value="General Question">General Inquiry / Other</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; flex-wrap: wrap; gap: 0.25rem;">
+                <label for="contactMessage" style="font-weight: bold;">Message</label>
+                <span style="font-size: 0.8rem; color: var(--blue);">💡 Include class/times for tutoring, or money vs. new/gently used supplies for donations.</span>
+            </div>
+            <textarea id="contactMessage" name="message" rows="5" placeholder="• Tutoring: Please include your specific class (e.g., Algebra II, AP Biology), preferred date, and available times.&#10;• Donations: Please specify if you'd like to donate money or pet supplies (new or gently used only)." required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px;"></textarea>
+    </div>
+
+    <button type="submit" class="btn primary" style="width: 100%; padding: 0.8rem;">Send Message</button>
+    <p id="formMessage" style="margin-top: 1rem; text-align: center; font-weight: bold;"></p>
+</form>
+			</section>
+		</main>
+
+		<footer>
+			<div>
+				<a class="logo" href="index.html"><span>Study</span> &amp; Serve</a>
+				<p>Learn. Serve. Make a difference.</p>
+			</div>
+			<div class="footer-links">
+    <a href="tutoring.html">Tutoring</a>
+    <a href="community.html">Community &amp; Giving</a>
+    <a href="events.html">Events</a>
+    <a href="logistics.html">Logistics</a> <!-- ADD THIS HERE -->
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</div>
+			<p>© 2026 Study &amp; Serve</p>
+		</footer>
+
+		<!-- Authentication Modal -->
+<div id="authModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+    <div style="background: #ffffff; width: 100%; max-width: 400px; padding: 2rem; border-radius: 16px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        
+        <!-- Close Button -->
+        <button id="closeAuthBtn" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);">&times;</button>
+        
+        <!-- Form Header -->
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="authTitle" style="font-family: 'Playfair Display', serif; color: var(--navy); margin: 0 0 0.3rem; font-size: 1.75rem;">Welcome Back</h2>
+            <p id="authSubtitle" style="color: var(--muted); font-size: 0.9rem; margin: 0;">Log in to manage your tutoring sessions.</p>
+        </div>
+
+        <!-- Status Message Banner -->
+        <div id="authStatus" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;"></div>
+
+        <!-- Auth Form -->
+        <form id="authForm" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div id="nameFieldGroup" style="display: none;">
+                <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Full Name</label>
+                <input type="text" id="authName" placeholder="Your Name" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+            </div>
+
+            <div>
+                <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Email Address</label>
+                <input type="email" id="authEmail" required placeholder="name@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+            </div>
+
+            <div>
+                <label style="display: block; font-size: 0.85rem; font-weight: bold; color: var(--navy); margin-bottom: 0.3rem;">Password</label>
+                <input type="password" id="authPassword" required placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+            </div>
+
+            <button type="submit" id="authSubmitBtn" style="background: var(--blue); color: white; border: none; padding: 0.8rem; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 0.5rem;">
+                Log In
+            </button>
+        </form>
+
+        <!-- Toggle between Login & Signup -->
+        <div style="text-align: center; margin-top: 1.25rem; font-size: 0.88rem; color: var(--muted);">
+            <span id="authToggleText">Don't have an account yet?</span>
+            <button type="button" id="authToggleBtn" style="background: none; border: none; color: var(--navy); font-weight: bold; cursor: pointer; text-decoration: underline; margin-left: 0.25rem;">
+                Sign Up
+            </button>
+        </div>
+    </div>
+</div>
+		<script src="script.js"></script>
+	</body>
+</html>
