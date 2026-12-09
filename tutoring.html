@@ -27,6 +27,9 @@
 				<p class="eyebrow">ACADEMIC SUPPORT</p>
 				<h1>Let's make the hard stuff <em>make sense.</em></h1>
 				<p class="lead">One-on-one tutoring in subjects I know well, with availability built around my student schedule. Tutoring sessions can be done online or in person, depending on what works best for you!</p>
+				<div class="note" style="max-width: 780px; margin-top: 1.5rem;">
+					<strong>Scheduling Update:</strong> Tutoring sessions begin in <strong>January 2027</strong>. Because the fall semester is wrapping up and I am heading into midterms, new sessions are paused until January—you can still <a href="contact.html" style="color: var(--navy); font-weight: 700; text-decoration: underline;">reserve a spot early</a> for the new semester.
+				</div>
 				<p class="note">Ella, a fellow tutor, may accompany me during some tutoring sessions, as she wants to gain tutoring hours. She is also highly qualified in Math and Science and can provide additional support in those subjects as well. We both enjoy helping students build confidence in math and science.</p>
 			</section>
 
@@ -180,44 +183,44 @@
 		</div>
 
 		<!-- First-Visit Tutoring Notice Modal -->
-<div id="tutoringNoticeModal" class="event-modal-overlay" style="display: none;">
-	<div class="event-modal-box" style="text-align: center; border-top: 6px solid var(--gold);">
-		<p class="eyebrow" style="margin-bottom: 0.4rem;">SCHEDULING UPDATE</p>
-		<h2 style="font-family: 'Playfair Display', serif; color: var(--navy); margin: 0 0 0.75rem; font-size: 1.75rem;">
-			Tutoring Begins in January 2027
-		</h2>
-		<p style="color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem;">
-			Because the fall semester is wrapping up and I am heading into midterms, tutoring sessions will not start until <strong>January</strong>. Feel free to explore subjects and rates now, or reach out to reserve a spot for the new semester!
-		</p>
-		<div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-			<button type="button" id="closeTutoringNoticeBtn" class="btn primary" style="cursor: pointer;">Got It</button>
-			<a href="contact.html" class="btn outline">Reserve for January</a>
+		<div id="tutoringNoticeModal" class="event-modal-overlay" style="display: none;">
+			<div class="event-modal-box" style="text-align: center; border-top: 6px solid var(--gold);">
+				<p class="eyebrow" style="margin-bottom: 0.4rem;">SCHEDULING UPDATE</p>
+				<h2 style="font-family: 'Playfair Display', serif; color: var(--navy); margin: 0 0 0.75rem; font-size: 1.75rem;">
+					Tutoring Begins in January 2027
+				</h2>
+				<p style="color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem;">
+					Because the fall semester is wrapping up and I am heading into midterms, tutoring sessions will not start until <strong>January</strong>. Feel free to explore subjects and rates now, or reach out to reserve a spot for the new semester!
+				</p>
+				<div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+					<button type="button" id="closeTutoringNoticeBtn" class="btn primary" style="cursor: pointer;">Got It</button>
+					<a href="contact.html" class="btn outline">Reserve for January</a>
+				</div>
+			</div>
 		</div>
-	</div>
-</div>
 
-<script>
-	(function () {
-		const storageKey = 'studyAndServe_tutoringNoticeSeen_v1';
-		const modal = document.getElementById('tutoringNoticeModal');
-		const closeBtn = document.getElementById('closeTutoringNoticeBtn');
-		if (!modal || !closeBtn) return;
+		<script>
+			(function () {
+				const storageKey = 'studyAndServe_tutoringNoticeSeen_v1';
+				const modal = document.getElementById('tutoringNoticeModal');
+				const closeBtn = document.getElementById('closeTutoringNoticeBtn');
+				if (!modal || !closeBtn) return;
 
-		if (!localStorage.getItem(storageKey)) {
-			modal.style.display = 'flex';
-		}
+				if (!localStorage.getItem(storageKey)) {
+					modal.style.display = 'flex';
+				}
 
-		function dismissNotice() {
-			modal.style.display = 'none';
-			localStorage.setItem(storageKey, 'true');
-		}
+				function dismissNotice() {
+					modal.style.display = 'none';
+					localStorage.setItem(storageKey, 'true');
+				}
 
-		closeBtn.addEventListener('click', dismissNotice);
-		modal.addEventListener('click', function (e) {
-			if (e.target === modal) dismissNotice();
-		});
-	})();
-</script>
+				closeBtn.addEventListener('click', dismissNotice);
+				modal.addEventListener('click', function (e) {
+					if (e.target === modal) dismissNotice();
+				});
+			})();
+		</script>
 
 		<script src="script.js"></script>
 	</body>
