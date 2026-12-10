@@ -377,20 +377,139 @@ function clearAuthStatus() {
   const BOT_HEADER_TEXT = "Pawsitive Helper";
 
   const FAQ_RULES = [
+    // --- ABOUT YOU & MISSION ---
     {
-      keywords: ["bake", "plush", "december", "19", "tupelo", "pavilion", "price", "cookie", "tiramisu", "snowball", "blondie"],
+      keywords: ["about", "who are you", "who runs", "creator", "founder", "student", "yourself", "story", "background", "why study and serve"],
       answer:
-        "The holiday bake sale & dog plushie fundraiser is Saturday, December 19, 2026 (10:00 AM - 1:00 PM) at Tupelo Park Pavilion Area toward our $500 goal for Operation Pets Alive. Treats are $2-$4 (Hot Chocolate & Gingerbread cookies $3 or 2/$5, Melted Snowman Bites $2, Peppermint Crunch $3, Peanut Butter Snowballs $2 or 3/$5, Tiramisu Cheesecake Bars $4, GF Ginger Bread $4, DF Snickerdoodle Blondies $4) and dog plushies are Small $6, Medium $10, and Large $14."
+        "Study & Serve is run by [YOUR_NAME], combining academic tutoring with community service through Pawsitive Impact to support Operation Pets Alive (OPA), with a goal of raising at least $500 in money and supplies by April."
     },
     {
-      keywords: ["gofundme", "donate", "donation", "goal", "opa", "operation pets alive", "pawsitive"],
+      keywords: ["mission", "purpose", "why pawsitive", "why operation pets alive", "impact", "how it works together", "connect"],
       answer:
-        "You can support Pawsitive Impact and Operation Pets Alive on GoFundMe here: https://gofund.me/8eff3628d — all monetary donations, supplies, and tutoring proceeds go toward our $500 goal by April."
+        "The idea behind Study & Serve and Pawsitive Impact is connecting learning with giving back: tutoring sessions (10-20% supporting Operation Pets Alive) and our December 19, 2026 bake sale & dog plushie fundraiser both help reach our $500 goal by April."
     },
     {
-      keywords: ["tutor", "tutoring", "january", "midterm", "soccer", "rate", "zelle", "math", "science", "biology", "algebra"],
+      keywords: ["personal", "experience", "qualified", "how good", "trust", "reliable", "why trust"],
       answer:
-        "Tutoring begins in January 2027 as the fall semester wraps up, midterms approach, and soccer runs. First session is free; standard rates are $12 for 15 min or $20 for 30 min via Zelle (10-20% supports Operation Pets Alive), with availability mostly weekday evenings after 5:00 PM or weekends (excluding Tuesdays, Fridays, and some game days)."
+        "I keep things clear and straightforward: your first tutoring session is free so you can try it out with zero pressure, standard sessions start in January 2027, and all fundraiser details, prices, and our GoFundMe link (https://gofund.me/8eff3628d) are shared openly."
+    },
+
+    // --- EVENT LOGISTICS (DEC 19, 2026) ---
+    {
+      keywords: ["where", "location", "address", "directions", "tupelo", "park", "pavilion", "area", "find you", "spot"],
+      answer:
+        "The Holiday Bake Sale & Dog Plushie Fundraiser is at Tupelo Park Pavilion Area on Saturday, December 19, 2026, from 10:00 AM to 1:00 PM."
+    },
+    {
+      keywords: ["when", "date", "december", "19", "dec 19", "saturday", "time", "hours", "start time", "end time", "until", "open"],
+      answer:
+        "The event runs on Saturday, December 19, 2026, from 10:00 AM to 1:00 PM at Tupelo Park Pavilion Area."
+    },
+    {
+      keywords: ["weather", "rain", "cold", "cancel", "postpone", "reschedule", "outdoor", "outside"],
+      answer:
+        "The fundraiser is scheduled at Tupelo Park Pavilion Area on Saturday, December 19, 2026 (10:00 AM - 1:00 PM). For any last-minute weather or schedule updates, check the website or Contact page before heading out."
+    },
+    {
+      keywords: ["sold out", "sell out", "early", "arrive", "limited", "quantity", "stock", "leftover"],
+      answer:
+        "Because everything is handmade for our December 19, 2026 fundraiser (10:00 AM - 1:00 PM at Tupelo Park Pavilion Area) toward our $500 Operation Pets Alive goal, popular treats and plushie sizes can sell out—arriving earlier in the window gives you the best selection."
+    },
+    {
+      keywords: ["cash", "venmo", "card", "credit", "debit", "apple pay", "how to buy", "at the bake sale", "in person"],
+      answer:
+        "At the December 19, 2026 bake sale & dog plushie fundraiser at Tupelo Park Pavilion Area, you can pick up treats ($2-$4) and dog plushies ($6-$14) in person, and donate anytime via GoFundMe at https://gofund.me/8eff3628d. Check the Contact or event section on the site for accepted payment options."
+    },
+
+    // --- BAKE SALE MENU & PRICING ---
+    {
+      keywords: ["bake", "bakery", "treat", "treats", "dessert", "desserts", "menu", "snack", "snacks", "baked goods"],
+      answer:
+        "Dec 19, 2026 Bake Sale menu (10:00 AM - 1:00 PM, Tupelo Park Pavilion Area): Hot Chocolate Cookies ($3 or 2/$5), Gingerbread Cookies ($3 or 2/$5), Melted Snowman Bites ($2), White Chocolate Peppermint Crunch ($3), Tiramisu Cheesecake Bars ($4), Peanut Butter Snowballs ($2 or 3/$5), Ginger Bread Cookies Pt. 2 Gluten-Free ($4), and Snickerdoodle Blondies Dairy-Free ($4)."
+    },
+    {
+      keywords: ["cookie", "cookies", "hot chocolate", "gingerbread", "bundle", "deal", "2 for 5", "3 for 5"],
+      answer:
+        "Cookie & treat bundles on Dec 19, 2026: Hot Chocolate Cookies ($3 or 2 for $5), Gingerbread Cookies ($3 or 2 for $5), Peanut Butter Snowballs ($2 or 3 for $5), Melted Snowman Bites ($2), White Chocolate Peppermint Crunch ($3), and Tiramisu Cheesecake Bars ($4)."
+    },
+    {
+      keywords: ["gluten", "gluten-free", "gluten free", "dairy", "dairy-free", "dairy free", "vegan", "allergy", "allergies", "dietary", "ingredients"],
+      answer:
+        "We offer Ginger Bread Cookies Pt. 2 (Gluten-Free, $4) and Snickerdoodle Blondies (Dairy-Free, $4) at the Dec 19, 2026 bake sale. Please check with us at the pavilion table for exact ingredient and cross-contact details."
+    },
+    {
+      keywords: ["plush", "plushie", "plushies", "dog plush", "stuffed animal", "stuffed dog", "small", "medium", "large", "sizes"],
+      answer:
+        "Dog plushie prices at the Dec 19, 2026 fundraiser are: Small ($6), Medium ($10), and Large ($14)."
+    },
+
+    // --- FUNDRAISER, GOAL & SUPPLIES ---
+    {
+      keywords: ["goal", "500", "$500", "april", "deadline", "target", "fundraiser", "raise", "raising", "progress"],
+      answer:
+        "Our Pawsitive Impact goal is to raise at least $500 in money and supplies by April for Operation Pets Alive, through our Dec 19, 2026 bake sale & dog plushie event, tutoring proceeds (10-20%), and GoFundMe (https://gofund.me/8eff3628d)."
+    },
+    {
+      keywords: ["opa", "operation pets alive", "pawsitive", "pawsitive impact", "charity", "organization", "animals", "pets"],
+      answer:
+        "Pawsitive Impact supports Operation Pets Alive (OPA) with a goal of at least $500 in money and supplies by April."
+    },
+    {
+      keywords: ["gofundme", "go fund me", "donate", "donation", "donations", "contribute", "online donation", "link"],
+      answer:
+        "Donate or share our GoFundMe page here: https://gofund.me/8eff3628d — every contribution supports Operation Pets Alive toward our $500 goal by April."
+    },
+    {
+      keywords: ["supply", "supplies", "bring supplies", "drop off", "wish list", "wishlist", "item donations", "pet supplies"],
+      answer:
+        "You can contribute money and supplies toward our $500 Operation Pets Alive goal by April. Visit https://gofund.me/8eff3628d or use the Contact page on the website to coordinate supply donations or ask about the December 19 event."
+    },
+
+    // --- TUTORING TIMELINE, SUBJECTS, RATES & SCHEDULE ---
+    {
+      keywords: ["when does tutoring", "tutoring start", "tutoring begin", "restart", "january", "2027", "paused", "why paused", "midterm", "midterms", "fall semester"],
+      answer:
+        "Tutoring starts in January 2027. It is currently paused while the fall semester wraps up, midterms take place, and soccer season runs."
+    },
+    {
+      keywords: ["subject", "subjects", "what do you tutor", "topics", "classes", "grades", "k-8", "k8"],
+      answer:
+        "Subjects offered when tutoring begins in January 2027: K-8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K-8 Science, and Biology."
+    },
+    {
+      keywords: ["geometry", "proofs", "case by case", "case-by-case"],
+      answer:
+        "Geometry is offered starting January 2027 on a case-by-case basis with limited proofs."
+    },
+    {
+      keywords: ["math", "pre-algebra", "pre algebra", "algebra 1", "algebra 2", "science", "biology"],
+      answer:
+        "Beginning January 2027, tutoring covers K-8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K-8 Science, and Biology. First session is free; then $12 for 15 min or $20 for 30 min via Zelle."
+    },
+    {
+      keywords: ["rate", "rates", "price", "cost", "how much", "12", "$12", "20", "$20", "15 min", "15 minutes", "30 min", "30 minutes", "session length", "duration"],
+      answer:
+        "Your first tutoring session is free. Starting January 2027, standard rates are $12 for 15 minutes or $20 for 30 minutes via Zelle, with 10-20% going to Operation Pets Alive."
+    },
+    {
+      keywords: ["free", "first session", "trial", "demo"],
+      answer:
+        "Your first tutoring session is completely free! After that, sessions starting in January 2027 are $12 for 15 minutes or $20 for 30 minutes via Zelle (10-20% supports Operation Pets Alive)."
+    },
+    {
+      keywords: ["zelle", "payment", "pay for tutoring", "how do i pay", "percentage", "10%", "20%", "split"],
+      answer:
+        "Tutoring sessions are paid via Zelle ($12 for 15 min or $20 for 30 min after your free first session), and 10-20% supports Operation Pets Alive."
+    },
+    {
+      keywords: ["schedule", "availability", "available", "times", "days", "weekday", "weekdays", "weekend", "weekends", "evening", "after 5", "5:00", "soccer", "tuesday", "friday", "game day"],
+      answer:
+        "When tutoring starts in January 2027, availability is generally weekday evenings after 5:00 PM or weekends, excluding Tuesdays, Fridays, and occasional soccer game days."
+    },
+    {
+      keywords: ["book", "booking", "sign up", "signup", "schedule a session", "register", "how to start", "contact", "message", "question"],
+      answer:
+        "To prepare for January 2027 tutoring or ask a specific question, use the Contact page on the Study & Serve site (https://studyandserve.github.io/study-and-serve/) or visit our GoFundMe at https://gofund.me/8eff3628d."
     }
   ];
 
