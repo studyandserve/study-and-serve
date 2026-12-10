@@ -372,7 +372,7 @@ function clearAuthStatus() {
 }
 
 (function () {
-  const WORKER_URL = "https://study-and-serve-bot.bella-berchan.workers.dev";
+  const WORKER_URL = "https://study-and-serve-bot.bella-berchan.workers.dev/";
   const BOT_BUTTON_TEXT = "🐾 Pawsitive Helper";
   const BOT_HEADER_TEXT = "Pawsitive Helper";
 
