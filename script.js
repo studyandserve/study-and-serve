@@ -372,26 +372,26 @@ function clearAuthStatus() {
 }
 
 (function () {
-  const WORKER_URL = "https://study-and-serve-bot.bella-berchan.workers.dev/";
+  const WORKER_URL = "https://study-and-serve-bot.bella-berchan.workers.dev";
   const BOT_BUTTON_TEXT = "🐾 Pawsitive Helper";
   const BOT_HEADER_TEXT = "Pawsitive Helper";
 
   const FAQ_RULES = [
     // --- ABOUT YOU & MISSION ---
     {
-      keywords: ["about", "who are you", "who runs", "creator", "founder", "student", "yourself", "story", "background", "why study and serve"],
+      keywords: ["about", "who are you", "who runs", "creator", "founder", "student", "yourself", "story", "background", "why study and serve", "foster"],
       answer:
-        "Study & Serve is run by [YOUR_NAME], combining academic tutoring with community service through Pawsitive Impact to support Operation Pets Alive (OPA), with a goal of raising at least $500 in money and supplies by April."
+        "Study & Serve is run by [YOUR_NAME], combining tutoring in math and science with community service through Pawsitive Impact—inspired by my family's foster puppy work with Operation Pets Alive (OPA)—toward a goal of at least $500 in money and supplies by April."
     },
     {
       keywords: ["mission", "purpose", "why pawsitive", "why operation pets alive", "impact", "how it works together", "connect"],
       answer:
-        "The idea behind Study & Serve and Pawsitive Impact is connecting learning with giving back: tutoring sessions (10-20% supporting Operation Pets Alive) and our December 19, 2026 bake sale & dog plushie fundraiser both help reach our $500 goal by April."
+        "The idea behind Study & Serve and Pawsitive Impact is connecting learning with giving back: tutoring sessions (10–20% supporting Operation Pets Alive) and our December 19, 2026 bake sale & dog plushie fundraiser both help reach our $500 goal by April."
     },
     {
       keywords: ["personal", "experience", "qualified", "how good", "trust", "reliable", "why trust"],
       answer:
-        "I keep things clear and straightforward: your first tutoring session is free so you can try it out with zero pressure, standard sessions start in January 2027, and all fundraiser details, prices, and our GoFundMe link (https://gofund.me/8eff3628d) are shared openly."
+        "Your first tutoring session is free so you can try it out with no pressure, standard sessions start in January 2027, and all fundraiser details, prices, and our GoFundMe link (https://gofund.me/8eff3628d) are shared openly."
     },
 
     // --- EVENT LOGISTICS (DEC 19, 2026) ---
@@ -408,49 +408,49 @@ function clearAuthStatus() {
     {
       keywords: ["weather", "rain", "cold", "cancel", "postpone", "reschedule", "outdoor", "outside"],
       answer:
-        "The fundraiser is scheduled at Tupelo Park Pavilion Area on Saturday, December 19, 2026 (10:00 AM - 1:00 PM). For any last-minute weather or schedule updates, check the website or Contact page before heading out."
+        "The fundraiser is scheduled at Tupelo Park Pavilion Area on Saturday, December 19, 2026 (10:00 AM – 1:00 PM). Check the website or Contact page for any last-minute weather or schedule updates."
     },
     {
       keywords: ["sold out", "sell out", "early", "arrive", "limited", "quantity", "stock", "leftover"],
       answer:
-        "Because everything is handmade for our December 19, 2026 fundraiser (10:00 AM - 1:00 PM at Tupelo Park Pavilion Area) toward our $500 Operation Pets Alive goal, popular treats and plushie sizes can sell out—arriving earlier in the window gives you the best selection."
+        "Because treats and dog plushies are limited for our December 19, 2026 fundraiser (10:00 AM – 1:00 PM at Tupelo Park Pavilion Area) toward our $500 Operation Pets Alive goal, arriving earlier in the window gives you the best selection."
     },
     {
       keywords: ["cash", "venmo", "card", "credit", "debit", "apple pay", "how to buy", "at the bake sale", "in person"],
       answer:
-        "At the December 19, 2026 bake sale & dog plushie fundraiser at Tupelo Park Pavilion Area, you can pick up treats ($2-$4) and dog plushies ($6-$14) in person, and donate anytime via GoFundMe at https://gofund.me/8eff3628d. Check the Contact or event section on the site for accepted payment options."
+        "At the December 19, 2026 bake sale & dog plushie fundraiser at Tupelo Park Pavilion Area, you can pick up treats ($2–$4) and dog plushies in person, and donate anytime via GoFundMe at https://gofund.me/8eff3628d."
     },
 
     // --- BAKE SALE MENU & PRICING ---
     {
       keywords: ["bake", "bakery", "treat", "treats", "dessert", "desserts", "menu", "snack", "snacks", "baked goods"],
       answer:
-        "Dec 19, 2026 Bake Sale menu (10:00 AM - 1:00 PM, Tupelo Park Pavilion Area): Hot Chocolate Cookies ($3 or 2/$5), Gingerbread Cookies ($3 or 2/$5), Melted Snowman Bites ($2), White Chocolate Peppermint Crunch ($3), Tiramisu Cheesecake Bars ($4), Peanut Butter Snowballs ($2 or 3/$5), Ginger Bread Cookies Pt. 2 Gluten-Free ($4), and Snickerdoodle Blondies Dairy-Free ($4)."
+        "Dec 19, 2026 Bake Sale menu (10:00 AM – 1:00 PM, Tupelo Park Pavilion Area): Hot Chocolate Cookies ($3 each or 2 for $5), Gingerbread Cookies ($3 each or 2 for $5), Melted Snowman Bites ($2 each), White Chocolate Peppermint Crunch ($3 per bag), Peanut Butter Snowballs ($3 each or 3 for $5), Ginger Bread Cookies Pt. 2 Gluten-Free ($4 each), Snickerdoodle Blondies Dairy-Free ($4 each), and Plushies for Dogs."
     },
     {
       keywords: ["cookie", "cookies", "hot chocolate", "gingerbread", "bundle", "deal", "2 for 5", "3 for 5"],
       answer:
-        "Cookie & treat bundles on Dec 19, 2026: Hot Chocolate Cookies ($3 or 2 for $5), Gingerbread Cookies ($3 or 2 for $5), Peanut Butter Snowballs ($2 or 3 for $5), Melted Snowman Bites ($2), White Chocolate Peppermint Crunch ($3), and Tiramisu Cheesecake Bars ($4)."
+        "Cookie & treat prices on Dec 19, 2026: Hot Chocolate Cookies ($3 each or 2 for $5), Gingerbread Cookies ($3 each or 2 for $5), Peanut Butter Snowballs ($3 each or 3 for $5), Melted Snowman Bites ($2 each), White Chocolate Peppermint Crunch ($3 per bag), Ginger Bread Cookies Pt. 2 Gluten-Free ($4 each), and Snickerdoodle Blondies Dairy-Free ($4 each)."
     },
     {
       keywords: ["gluten", "gluten-free", "gluten free", "dairy", "dairy-free", "dairy free", "vegan", "allergy", "allergies", "dietary", "ingredients"],
       answer:
-        "We offer Ginger Bread Cookies Pt. 2 (Gluten-Free, $4) and Snickerdoodle Blondies (Dairy-Free, $4) at the Dec 19, 2026 bake sale. Please check with us at the pavilion table for exact ingredient and cross-contact details."
+        "We offer Ginger Bread Cookies Pt. 2 (Gluten-Free, $4 each) and Snickerdoodle Blondies (Dairy-Free, $4 each) at the Dec 19, 2026 bake sale. Please check with us at the pavilion table for exact ingredient and allergy details."
     },
     {
-      keywords: ["plush", "plushie", "plushies", "dog plush", "stuffed animal", "stuffed dog", "small", "medium", "large", "sizes"],
+      keywords: ["plush", "plushie", "plushies", "dog plush", "stuffed animal", "stuffed dog", "pup", "pups"],
       answer:
-        "Dog plushie prices at the Dec 19, 2026 fundraiser are: Small ($6), Medium ($10), and Large ($14)."
+        "We have Plushies for Dogs (priced by size — fun for pups and kids too!) at the December 19, 2026 fundraiser (10:00 AM – 1:00 PM at Tupelo Park Pavilion Area) supporting Operation Pets Alive."
     },
 
     // --- FUNDRAISER, GOAL & SUPPLIES ---
     {
       keywords: ["goal", "500", "$500", "april", "deadline", "target", "fundraiser", "raise", "raising", "progress"],
       answer:
-        "Our Pawsitive Impact goal is to raise at least $500 in money and supplies by April for Operation Pets Alive, through our Dec 19, 2026 bake sale & dog plushie event, tutoring proceeds (10-20%), and GoFundMe (https://gofund.me/8eff3628d)."
+        "Our Pawsitive Impact goal is to raise at least $500 in money and supplies by April for Operation Pets Alive, through our Dec 19, 2026 bake sale & plushie fundraiser, tutoring proceeds (10–20%), and GoFundMe (https://gofund.me/8eff3628d)."
     },
     {
-      keywords: ["opa", "operation pets alive", "pawsitive", "pawsitive impact", "charity", "organization", "animals", "pets"],
+      keywords: ["opa", "operation pets alive", "pawsitive", "pawsitive impact", "charity", "organization", "animals", "pets", "shelter", "rescue"],
       answer:
         "Pawsitive Impact supports Operation Pets Alive (OPA) with a goal of at least $500 in money and supplies by April."
     },
@@ -460,9 +460,9 @@ function clearAuthStatus() {
         "Donate or share our GoFundMe page here: https://gofund.me/8eff3628d — every contribution supports Operation Pets Alive toward our $500 goal by April."
     },
     {
-      keywords: ["supply", "supplies", "bring supplies", "drop off", "wish list", "wishlist", "item donations", "pet supplies"],
+      keywords: ["supply", "supplies", "bring supplies", "drop off", "wish list", "wishlist", "item donations", "pet supplies", "drive"],
       answer:
-        "You can contribute money and supplies toward our $500 Operation Pets Alive goal by April. Visit https://gofund.me/8eff3628d or use the Contact page on the website to coordinate supply donations or ask about the December 19 event."
+        "We are collecting money and supplies toward our $500 Operation Pets Alive goal by April. Visit https://gofund.me/8eff3628d or use the Contact page on the website to coordinate supply donations or volunteer hours."
     },
 
     // --- TUTORING TIMELINE, SUBJECTS, RATES & SCHEDULE ---
@@ -474,7 +474,7 @@ function clearAuthStatus() {
     {
       keywords: ["subject", "subjects", "what do you tutor", "topics", "classes", "grades", "k-8", "k8"],
       answer:
-        "Subjects offered when tutoring begins in January 2027: K-8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K-8 Science, and Biology."
+        "Subjects offered when tutoring begins in January 2027: K–8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K–8 Science, and Biology."
     },
     {
       keywords: ["geometry", "proofs", "case by case", "case-by-case"],
@@ -484,22 +484,22 @@ function clearAuthStatus() {
     {
       keywords: ["math", "pre-algebra", "pre algebra", "algebra 1", "algebra 2", "science", "biology"],
       answer:
-        "Beginning January 2027, tutoring covers K-8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K-8 Science, and Biology. First session is free; then $12 for 15 min or $20 for 30 min via Zelle."
+        "Beginning January 2027, tutoring covers K–8 Math, Pre-Algebra, Algebra 1, Algebra 2, Geometry (case-by-case/limited proofs), K–8 Science, and Biology. First session is free; then $12 for 15 min or $20 for 30 min via Zelle."
     },
     {
       keywords: ["rate", "rates", "price", "cost", "how much", "12", "$12", "20", "$20", "15 min", "15 minutes", "30 min", "30 minutes", "session length", "duration"],
       answer:
-        "Your first tutoring session is free. Starting January 2027, standard rates are $12 for 15 minutes or $20 for 30 minutes via Zelle, with 10-20% going to Operation Pets Alive."
+        "Your first tutoring session is free. Starting January 2027, standard rates are $12 for 15 minutes or $20 for 30 minutes via Zelle, with 10–20% going to Operation Pets Alive."
     },
     {
       keywords: ["free", "first session", "trial", "demo"],
       answer:
-        "Your first tutoring session is completely free! After that, sessions starting in January 2027 are $12 for 15 minutes or $20 for 30 minutes via Zelle (10-20% supports Operation Pets Alive)."
+        "Your first tutoring session is completely free! After that, sessions starting in January 2027 are $12 for 15 minutes or $20 for 30 minutes via Zelle (10–20% supports Operation Pets Alive)."
     },
     {
       keywords: ["zelle", "payment", "pay for tutoring", "how do i pay", "percentage", "10%", "20%", "split"],
       answer:
-        "Tutoring sessions are paid via Zelle ($12 for 15 min or $20 for 30 min after your free first session), and 10-20% supports Operation Pets Alive."
+        "Tutoring sessions are paid via Zelle ($12 for 15 min or $20 for 30 min after your free first session), and 10–20% supports Operation Pets Alive."
     },
     {
       keywords: ["schedule", "availability", "available", "times", "days", "weekday", "weekdays", "weekend", "weekends", "evening", "after 5", "5:00", "soccer", "tuesday", "friday", "game day"],
@@ -507,9 +507,9 @@ function clearAuthStatus() {
         "When tutoring starts in January 2027, availability is generally weekday evenings after 5:00 PM or weekends, excluding Tuesdays, Fridays, and occasional soccer game days."
     },
     {
-      keywords: ["book", "booking", "sign up", "signup", "schedule a session", "register", "how to start", "contact", "message", "question"],
+      keywords: ["book", "booking", "sign up", "signup", "schedule a session", "register", "how to start", "contact", "message", "question", "volunteer"],
       answer:
-        "To prepare for January 2027 tutoring or ask a specific question, use the Contact page on the Study & Serve site (https://studyandserve.github.io/study-and-serve/) or visit our GoFundMe at https://gofund.me/8eff3628d."
+        "To prepare for January 2027 tutoring, ask about volunteer hours, or send a question, use the Contact page on the Study & Serve website or visit our GoFundMe at https://gofund.me/8eff3628d."
     }
   ];
 
@@ -683,6 +683,48 @@ function clearAuthStatus() {
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
+    const REDIRECT_PROMPTS = [
+      { label: "Bake sale & plushie prices", q: "What are the Dec 19 bake sale and plushie prices?" },
+      { label: "Tutoring subjects & rates", q: "What subjects do you tutor and what are the rates?" },
+      { label: "GoFundMe & $500 OPA goal", q: "Where is the GoFundMe link and what is the $500 goal?" },
+      { label: "Event date & location", q: "When and where is the December 19 fundraiser?" }
+    ];
+
+    function appendRedirect(introText) {
+      const wrap = document.createElement("div");
+      wrap.className = "sas-msg bot";
+
+      const p = document.createElement("div");
+      p.textContent = introText;
+      wrap.appendChild(p);
+
+      const hint = document.createElement("div");
+      hint.style.marginTop = "0.45rem";
+      hint.style.fontSize = "0.8rem";
+      hint.style.fontWeight = "700";
+      hint.textContent = "Try asking one of these instead:";
+      wrap.appendChild(hint);
+
+      const list = document.createElement("div");
+      list.style.display = "flex";
+      list.style.flexWrap = "wrap";
+      list.style.gap = "0.35rem";
+      list.style.marginTop = "0.35rem";
+
+      REDIRECT_PROMPTS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sas-chip";
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => handleQuestion(item.q));
+        list.appendChild(btn);
+      });
+
+      wrap.appendChild(list);
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
     launcher.addEventListener("click", () => {
       panel.style.display = panel.style.display === "block" ? "none" : "block";
     });
@@ -712,9 +754,8 @@ function clearAuthStatus() {
       }
 
       if (!WORKER_URL || WORKER_URL.includes("YOUR-WORKER-NAME")) {
-        appendMsg(
-          "For custom questions, check our Contact page or visit our GoFundMe (https://gofund.me/8eff3628d). You can also tap one of the quick buttons above!",
-          "bot"
+        appendRedirect(
+          "I don't have a preset answer for that yet, and live AI isn't connected here. You can also check our Contact page or visit https://gofund.me/8eff3628d."
         );
         return;
       }
@@ -729,12 +770,19 @@ function clearAuthStatus() {
           body: JSON.stringify({ message: text })
         });
         const data = await res.json();
-        thinkingBubble.textContent =
-          data.reply ||
-          "I couldn't reach the AI helper right now. Feel free to reach out via the Contact page!";
+        if (data.reply) {
+          thinkingBubble.textContent = data.reply;
+        } else {
+          thinkingBubble.remove();
+          appendRedirect(
+            "I couldn't answer that through the AI helper right now. Try one of these topics or visit our Contact page:"
+          );
+        }
       } catch (err) {
-        thinkingBubble.textContent =
-          "I couldn't connect right now. Check the Contact page or try one of the quick buttons above!";
+        thinkingBubble.remove();
+        appendRedirect(
+          "I couldn't reach the AI helper right now. Try one of these questions or visit our Contact page:"
+        );
       }
     }
   }
