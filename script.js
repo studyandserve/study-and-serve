@@ -201,7 +201,7 @@ const eventData = {
         location: "Tupelo Park Pavilion Area",
         menu: [
             "Chocolate Cookies (2-3 per bag; $3 each OR 3 for $5)",
-            "Peanut Butter Cookies (2-3 per bag; $2 each OR 3 for $5)",
+            "Peanut Butter Cookies (Contains Peanuts; 2-3 per bag; $2 each OR 3 for $5)",
             "Brownies ($3 each OR 2 for $5)",
             "Mix & Match(Brownie + Cookie Bag; $4)",
             "Mix & Match(3 Cookie Bags; $5)",
