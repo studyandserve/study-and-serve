@@ -199,6 +199,7 @@ const eventData = {
         date: "Saturday, December 19, 2026",
         time: "10:00 AM – 1:00 PM",
         location: "Tupelo Park Pavilion Area",
+        payment: "Zelle OR Cash (Cannot Provide Change)"
         menu: [
             "Chocolate Cookies (2-3 per bag; $3 each OR 3 for $5)",
             "Peanut Butter Cookies (Contains Peanuts; 2-3 per bag; $2 each OR 3 for $5)",
