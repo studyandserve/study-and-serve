@@ -206,10 +206,11 @@ const eventData = {
             "Brownies ($3 each OR 2 for $5)",
             "Mix & Match(Brownie + Cookie Bag; $4)",
             "Mix & Match(3 Cookie Bags; $5)",
-            "Gingerbread Cookies ($3 each OR 2 for $5)",
+            "Gingerbread Cookies ($4 each)",
             "White Chocolate Peppermint Crunch ($3 per bag)",
-            "Ginger Bread Cookies Pt. 2 (Gluten-free; $4 each)",
-            "Snickerdoodle Blondies (Dairy-free; $4 each)",
+            "Snickerdoodle Blondies ($4 each)",
+            "Puppuccino ($1 each)",
+            "Hot Chocolate ($2 each; With Marshmallows or Whip Cream & Sprinkles: $3)",
             "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
         ]
     }
