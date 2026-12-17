@@ -201,16 +201,14 @@ const eventData = {
         location: "Tupelo Park Pavilion Area",
         payment: "Zelle OR Cash (Cannot Provide Change)"
         menu: [
-            "Chocolate Cookies (2-3 per bag; $3 each OR 3 for $5)",
-            "Peanut Butter Cookies (Contains Peanuts; 2-3 per bag; $3 each OR 3 for $5)",
-            "Brownies ($3 each OR 2 for $5)",
-            "Mix & Match(Brownie + Cookie Bag; $4)",
-            "Mix & Match(3 Cookie Bags; $5)",
-            "Gingerbread Cookies ($4 each)",
-            "White Chocolate Peppermint Crunch ($3 per bag)",
-            "Snickerdoodle Blondies ($4 each)",
-            "Puppuccino ($1 each)",
-            "Hot Chocolate ($2 each; With Marshmallows or Whip Cream & Sprinkles: $3)",
+            "Chocolate Cookies",
+            "Peanut Butter Cookies",
+            "Brownies",
+            "Gingerbread Cookies",
+            "White Chocolate Peppermint Crunch",
+            "Snickerdoodle Blondies",
+            "Puppuccino",
+            "Hot Chocolate",
             "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
         ]
     }
