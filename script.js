@@ -206,7 +206,7 @@ const eventData = {
             "Brownies",
             "Gingerbread Cookies",
             "White Chocolate Peppermint Crunch",
-            "Snickerdoodle Blondies",
+            "Snickerdoodle Cookies",
             "Puppuccino",
             "Hot Chocolate",
             "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
