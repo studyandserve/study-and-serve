@@ -201,7 +201,7 @@ const eventData = {
         location: "Tupelo Park Pavilion Area",
         payment: "Zelle OR Cash (Cannot Provide Change)"
         menu: [
-            "Chocolate Cookies",
+            "Candy Canes",
             "Peanut Butter Cookies",
             "Brownies",
             "Gingerbread Cookies",
