@@ -66,6 +66,11 @@ const tourSteps = [
         text: "Check out our Pawsitive Impact initiative! 10–20% of tutoring proceeds go directly to Operation Pets Alive."
     },
     {
+        selector: 'nav a[href="donate.html"]',
+        title: "Donate",
+        text: "Want to support Operation Pets Alive directly? Scan a QR code or use our GoFundMe link to contribute toward our $500 goal!"
+    },
+    {
         selector: 'nav a[href="events.html"]',
         title: "Events & Drives",
         text: "See upcoming bake sales, dog supply drives, and community projects to get involved."
@@ -86,7 +91,6 @@ const tourSteps = [
         text: "Ready to ask a question? Use the Contact page to send a quick message!"
     }
 ];
-
 let currentStep = 0;
 
 const overlay = document.querySelector('#tourOverlay');
