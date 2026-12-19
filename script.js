@@ -203,7 +203,7 @@ const eventData = {
         date: "Saturday, December 19, 2026",
         time: "10:00 AM – 1:00 PM",
         location: "Tupelo Park Pavilion Area",
-        payment: "Zelle, Venmo, OR Exact Cash (Change Will Not Be Provided)",
+        payment: "Zelle, Venmo, OR Exact Cash (Change Not Provided)",
         menu: [
             "Candy Canes",
             "Chocolate Peanut Butter Cookies",
