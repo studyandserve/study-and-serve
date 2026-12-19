@@ -202,16 +202,18 @@ const eventData = {
         payment: "Zelle OR Cash (Cannot Provide Change)"
         menu: [
             "Candy Canes",
-            "Peanut Butter Cookies",
+            "Chocolate Peanut Butter Cookies",
             "Brownies",
             "Gingerbread Cookies",
-            "White Chocolate Peppermint Crunch",
+            "Sugar Cookies",
             "Snickerdoodle Cookies",
-            "Puppuccino",
             "Hot Chocolate",
+            "Puppuccino",
+            "Peanut Butter cookies (for DOGS)",
             "Plushies for Dogs (Priced by size — fun for pups and kids too!)"
         ]
     }
+                    
 };
 
 window.openEventModal = function(eventId) {
