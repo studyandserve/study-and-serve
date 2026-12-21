@@ -402,7 +402,7 @@ function clearAuthStatus() {
             <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue, #2563eb); margin: 0 0 0.4rem;">WE DID IT!</p>
             <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.75rem; font-size: 1.6rem;">$500 Goal Reached!</h2>
             <p style="color: #475569; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.25rem;">
-                Thank you so much for helping <strong>Pawsitive Impact</strong> reach our <strong>$500 goal</strong> in money and supplies for <strong>Operation Pets Alive</strong>! Because of your amazing support, we're <strong>extending our goal</strong> so we can help even more rescue dogs.
+                Thank you so much for helping <strong>Pawsitive Impact</strong> reach our <strong>$500 goal</strong> in money and supplies for <strong>Operation Pets Alive</strong>! We have donated the $500 to OPA this December because they plan to double the amount that we have donated, making the donation boost to $1000! Because of your amazing support, we're <strong>extending our goal</strong> so we can help even more rescue dogs.
             </p>
             <div style="display: flex; flex-direction: column; gap: 0.6rem;">
                 ${actionButton}
@@ -419,6 +419,51 @@ function clearAuthStatus() {
 
     popup.querySelector('#closeGoalPopup').addEventListener('click', closePopup);
     popup.querySelector('#dismissGoalPopup').addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => {
+        if (e.target === popup) closePopup();
+    });
+    document.addEventListener('keydown', function onEsc(e) {
+        if (e.key === 'Escape') {
+            closePopup();
+            document.removeEventListener('keydown', onEsc);
+        }
+    });
+})();
+
+// --- Bake Sale Recap Pop-Up (Events Page Only) ---
+(function () {
+    const path = window.location.pathname.toLowerCase();
+    if (!path.endsWith('events.html') || sessionStorage.getItem('bakeSaleRecapPopupSeen')) return;
+
+    const popup = document.createElement('div');
+    popup.id = 'bakeSaleRecapPopup';
+    popup.style.cssText = 'position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 1rem;';
+
+    popup.innerHTML = `
+        <div style="background: #fff; max-width: 460px; width: 100%; padding: 2.25rem; border-radius: 18px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+            <button id="closeBakeSalePopup" aria-label="Close announcement" style="position: absolute; top: 0.75rem; right: 1rem; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🐾</div>
+            <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue, #2563eb); margin: 0 0 0.4rem;">FROM THE HEART • FUNDRAISER RECAP</p>
+            <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.85rem; font-size: 1.65rem;">We Raised $513 Together!</h2>
+            <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.9rem;">
+                What started as a simple idea to help rescue dogs turned into something truly special because of this community. Thanks to everyone who stopped by, donated, or picked up baked goods and plushies, our Holiday Bake Sale raised <strong>$513</strong> for <strong>Operation Pets Alive</strong>—helping give homeless dogs a second chance at a safe, loving life.
+            </p>
+            <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 1.4rem;">
+                Every cookie, plushie, and dollar truly made a difference. Next up, we'll be hosting a <strong>donation box for dog supplies</strong> so we can keep showing up for these pups—stay tuned, as more details will be updated soon!
+            </p>
+            <button id="dismissBakeSalePopup" type="button" class="btn primary" style="width: 100%; color: #fff; cursor: pointer; border: none;">Thank You for Supporting!</button>
+        </div>
+    `;
+
+    function closePopup() {
+        popup.remove();
+        sessionStorage.setItem('bakeSaleRecapPopupSeen', 'true');
+    }
+
+    document.body.appendChild(popup);
+
+    popup.querySelector('#closeBakeSalePopup').addEventListener('click', closePopup);
+    popup.querySelector('#dismissBakeSalePopup').addEventListener('click', closePopup);
     popup.addEventListener('click', (e) => {
         if (e.target === popup) closePopup();
     });
