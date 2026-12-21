@@ -68,12 +68,12 @@ const tourSteps = [
     {
         selector: 'nav a[href="donate.html"]',
         title: "Donate",
-        text: "Want to support Operation Pets Alive directly? Scan a QR code or use our GoFundMe link to contribute toward our $500 goal!"
+        text: "Want to support Operation Pets Alive directly? Scan a QR code or use our GoFundMe link to contribute toward our extended goal!"
     },
     {
         selector: 'nav a[href="events.html"]',
         title: "Events & Drives",
-        text: "See upcoming bake sales, dog supply drives, and community projects to get involved."
+        text: "See our $513 Holiday Bake Sale recap, upcoming dog supplies donation box, and community projects."
     },
     {
         selector: 'nav a[href="logistics.html"]',
@@ -197,13 +197,13 @@ if (overlay) {
 // --- Event Details Modal Logic ---
 const eventData = {
     bakeSale: {
-        category: "HOLIDAY FUNDRAISER",
+        category: "COMPLETED • RAISED $513",
         title: "Pawsitive Impact Holiday Bake Sale & Plushies",
-        description: "Stop by our holiday bake sale and plushie sale to grab festive treats and plush toys for dogs while supporting Operation Pets Alive toward our $500 goal! Want to earn volunteer hours by baking or helping at the park? Reach out via the Contact page.",
-        date: "Saturday, December 19, 2026",
+        description: "Thank you to everyone who supported our holiday bake sale and plushie sale! Together we raised $513 for Operation Pets Alive, helping give rescue dogs a second chance. Stay tuned for details on our upcoming dog supplies donation box!",
+        date: "Held Saturday, December 19, 2026",
         time: "10:00 AM – 1:00 PM",
         location: "Tupelo Park Pavilion Area",
-        payment: "Zelle, Venmo, GoFundMe, OR Exact Cash (Change Not Provided)",
+        payment: "Completed Event",
         menu: [
             "Candy Canes",
             "Chocolate Peanut Butter Cookies",
@@ -230,6 +230,11 @@ window.openEventModal = function(eventId) {
     document.querySelector('#eventTime').textContent = data.time;
     document.querySelector('#eventLocation').textContent = data.location;
 
+    const paymentEl = document.querySelector('#paymentInfo');
+    if (paymentEl && data.payment) {
+        paymentEl.textContent = data.payment;
+    }
+
     const menuList = document.querySelector('#eventMenuList');
     menuList.innerHTML = '';
     data.menu.forEach(item => {
@@ -238,7 +243,8 @@ window.openEventModal = function(eventId) {
         menuList.appendChild(li);
     });
 
-    document.querySelector('#eventModal').style.display = 'grid';
+    const modal = document.querySelector('#eventModal');
+    modal.style.display = 'flex';
 };
 
 window.closeEventModal = function() {
