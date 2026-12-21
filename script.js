@@ -378,13 +378,22 @@ function clearAuthStatus() {
     authStatus.textContent = '';
 }
 
-// --- $500 Goal Reached Pop-Up ---
+// --- $500 Goal Reached Pop-Up (Donate & Community Pages Only) ---
 (function () {
-    if (sessionStorage.getItem('goalExtendedPopupSeen')) return;
+    const path = window.location.pathname.toLowerCase();
+    const isTargetPage = path.endsWith('donate.html') || path.endsWith('community.html');
+
+    if (!isTargetPage || sessionStorage.getItem('goalExtendedPopupSeen')) return;
 
     const popup = document.createElement('div');
     popup.id = 'goalPopup';
     popup.style.cssText = 'position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 1rem;';
+
+    const isDonatePage = path.endsWith('donate.html');
+    const actionButton = isDonatePage
+        ? `<button id="dismissGoalPopup" type="button" class="btn primary" style="width: 100%; color: #fff; cursor: pointer; border: none;">View Donation Options</button>`
+        : `<a href="donate.html" class="btn primary" style="display: block; text-align: center; color: #fff; text-decoration: none;">View Donation Options</a>
+           <button id="dismissGoalPopup" type="button" style="background: none; border: none; color: #64748b; font-size: 0.85rem; cursor: pointer; text-decoration: underline; padding: 0.25rem;">Close</button>`;
 
     popup.innerHTML = `
         <div style="background: #fff; max-width: 420px; width: 100%; padding: 2rem; border-radius: 18px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
@@ -393,11 +402,10 @@ function clearAuthStatus() {
             <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue, #2563eb); margin: 0 0 0.4rem;">WE DID IT!</p>
             <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.75rem; font-size: 1.6rem;">$500 Goal Reached!</h2>
             <p style="color: #475569; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.25rem;">
-                Thank you so much for helping <strong>Pawsitive Impact</strong> reach our <strong>$500 goal</strong> in money and supplies for <strong>Operation Pets Alive</strong>! We have donated the $500 from our bake sale to OPA in December, because they will double it to $1000! Because of your amazing support, we're <strong>extending our goal</strong> so we can help even more rescue dogs.
+                Thank you so much for helping <strong>Pawsitive Impact</strong> reach our <strong>$500 goal</strong> in money and supplies for <strong>Operation Pets Alive</strong>! Because of your amazing support, we're <strong>extending our goal</strong> so we can help even more rescue dogs.
             </p>
             <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-                <a href="donate.html" class="btn primary" style="text-align: center; color: #fff; text-decoration: none;">Keep Supporting on Donate Page</a>
-                <button id="dismissGoalPopup" type="button" style="background: none; border: none; color: #64748b; font-size: 0.85rem; cursor: pointer; text-decoration: underline; padding: 0.25rem;">Close</button>
+                ${actionButton}
             </div>
         </div>
     `;
