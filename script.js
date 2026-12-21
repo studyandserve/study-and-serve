@@ -377,3 +377,47 @@ function clearAuthStatus() {
     authStatus.style.display = 'none';
     authStatus.textContent = '';
 }
+
+// --- $500 Goal Reached Pop-Up ---
+(function () {
+    if (sessionStorage.getItem('goalExtendedPopupSeen')) return;
+
+    const popup = document.createElement('div');
+    popup.id = 'goalPopup';
+    popup.style.cssText = 'position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 1rem;';
+
+    popup.innerHTML = `
+        <div style="background: #fff; max-width: 420px; width: 100%; padding: 2rem; border-radius: 18px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+            <button id="closeGoalPopup" aria-label="Close announcement" style="position: absolute; top: 0.75rem; right: 1rem; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎉</div>
+            <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue, #2563eb); margin: 0 0 0.4rem;">WE DID IT!</p>
+            <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.75rem; font-size: 1.6rem;">$500 Goal Reached!</h2>
+            <p style="color: #475569; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.25rem;">
+                Thank you so much for helping <strong>Pawsitive Impact</strong> reach our <strong>$500 goal</strong> in money and supplies for <strong>Operation Pets Alive</strong>! We have donated the $500 from our bake sale to OPA in December, because they will double it to $1000! Because of your amazing support, we're <strong>extending our goal</strong> so we can help even more rescue dogs.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <a href="donate.html" class="btn primary" style="text-align: center; color: #fff; text-decoration: none;">Keep Supporting on Donate Page</a>
+                <button id="dismissGoalPopup" type="button" style="background: none; border: none; color: #64748b; font-size: 0.85rem; cursor: pointer; text-decoration: underline; padding: 0.25rem;">Close</button>
+            </div>
+        </div>
+    `;
+
+    function closePopup() {
+        popup.remove();
+        sessionStorage.setItem('goalExtendedPopupSeen', 'true');
+    }
+
+    document.body.appendChild(popup);
+
+    popup.querySelector('#closeGoalPopup').addEventListener('click', closePopup);
+    popup.querySelector('#dismissGoalPopup').addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => {
+        if (e.target === popup) closePopup();
+    });
+    document.addEventListener('keydown', function onEsc(e) {
+        if (e.key === 'Escape') {
+            closePopup();
+            document.removeEventListener('keydown', onEsc);
+        }
+    });
+})();
