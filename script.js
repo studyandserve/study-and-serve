@@ -450,7 +450,7 @@ function clearAuthStatus() {
             <button id="closeBakeSalePopup" aria-label="Close announcement" style="position: absolute; top: 0.75rem; right: 1rem; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🐾</div>
             <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue, #2563eb); margin: 0 0 0.4rem;">FROM THE HEART • FUNDRAISER RECAP</p>
-            <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.85rem; font-size: 1.65rem;">We Raised $513 Together!</h2>
+            <h2 style="color: var(--navy, #0f172a); margin: 0 0 0.85rem; font-size: 1.65rem;">We Raised $500 Together!</h2>
             <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.9rem;">
                 What started as a simple idea to help rescue dogs turned into something truly special because of this community. Thanks to everyone who stopped by, donated, or picked up baked goods and plushies, our Holiday Bake Sale raised <strong>$513</strong> for <strong>Operation Pets Alive</strong>—helping give homeless dogs a second chance at a safe, loving life.
             </p>
