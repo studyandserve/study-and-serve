@@ -186,7 +186,7 @@
 			(function () {
 				const tracker = document.getElementById('goalTracker');
 				if (!tracker) return;
-				const raised = parseFloat(tracker.dataset.raised) || 0;
+				const raised = parseFloat(tracker.dataset.raised) || 500;
 				const goal = parseFloat(tracker.dataset.goal) || 500;
 				const percent = Math.min(100, Math.round((raised / goal) * 100));
 
