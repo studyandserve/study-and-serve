@@ -31,6 +31,37 @@
 				<p class="lead">Every contribution supports <strong>Pawsitive Impact</strong> and <strong>Operation Pets Alive (OPA)</strong> toward our goal of raising at least <strong>$500 in money and supplies by April</strong>. Scan a QR code or use the link below.</p>
 			</section>
 
+			<!-- Current Goal: $500 by April -->
+			<section class="section" style="padding-bottom: 1rem;">
+				<div class="support" style="border: 2px solid var(--blue); border-radius: 16px; padding: 2.25rem; background: #ffffff;">
+					<span style="background: var(--navy); color: white; padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+						2026–2027 Milestone
+					</span>
+					<h2 style="margin-top: 0.8rem;">Our Goal: At Least $500 in Money &amp; Supplies by April 🎯</h2>
+
+					<!-- Interactive $500 Goal Progress Bar (Update data-raised whenever you get new donations!) -->
+					<div id="goalTracker" data-raised="513" data-goal="500" style="background: var(--cream); border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.25rem 0;">
+						<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+							<span style="font-weight: bold; color: var(--navy); font-size: 1.05rem;">
+								🐾 Raised So Far: <span id="raisedDisplay" style="color: var(--blue);">$513</span> <span style="color: #64748b; font-weight: normal;">/ $500 Goal</span>
+							</span>
+							<span id="percentDisplay" style="background: var(--navy); color: white; padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.82rem; font-weight: bold;">
+								100%
+							</span>
+						</div>
+
+						<!-- Progress Bar Track -->
+						<div style="width: 100%; height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
+							<div id="goalBarFill" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--blue), var(--navy)); border-radius: 999px; transition: width 0.6s ease;"></div>
+						</div>
+
+						<p id="goalSubtext" style="margin: 0.6rem 0 0; font-size: 0.85rem; color: #555;">
+							Includes monetary donations, tutoring proceeds, and estimated value of donated pet supplies.
+						</p>
+					</div>
+				</div>
+			</section>
+
 			<section class="section">
 				<p class="eyebrow">THREE WAYS TO DONATE</p>
 				<h2>Scan or tap to give</h2>
@@ -155,6 +186,19 @@
 			</div>
 		</div>
 
+		<script>
+			(function () {
+				const tracker = document.getElementById('goalTracker');
+				if (!tracker) return;
+				const raised = parseFloat(tracker.dataset.raised) || 500;
+				const goal = parseFloat(tracker.dataset.goal) || 500;
+				const percent = Math.min(100, Math.round((raised / goal) * 100));
+
+				document.getElementById('raisedDisplay').textContent = '$' + raised.toLocaleString();
+				document.getElementById('percentDisplay').textContent = percent + '%';
+				document.getElementById('goalBarFill').style.width = percent + '%';
+			})();
+		</script>
 		<script src="script.js"></script>
 		<script>
 			(function () {
